@@ -1,0 +1,26 @@
+{
+  "name": "MJ Tech Academy — നെറ്റ്‌വർക്കിംഗ് പഠന വേദി",
+  "short_name": "MJ Tech",
+  "description": "മലയാളത്തിൽ കമ്പ്യൂട്ടർ നെറ്റ്‌വർക്കിംഗ് പഠിക്കാനുള്ള സൗജന്യ പ്ലാറ്റ്ഫോം — പാഠങ്ങൾ, ലാബുകൾ, സിമുലേറ്റർ, ക്വിസുകൾ.",
+  "lang": "ml",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#060a14",
+  "theme_color": "#060a14",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "കോഴ്‌സുകൾ", "short_name": "Courses", "url": "/courses" },
+    { "name": "വെർച്വൽ ടെർമിനൽ", "short_name": "Terminal", "url": "/terminal" },
+    { "name": "മിഷനുകൾ", "short_name": "Missions", "url": "/missions" },
+    { "name": "എന്റെ പുരോഗതി", "short_name": "Progress", "url": "/progress" }
+  ]
+}
