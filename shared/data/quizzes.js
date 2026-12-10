@@ -125,7 +125,11 @@ export const finalExam = {
   minutes: 30,
   passScore: 70,
   questionCount: 20,
-  questions: quizzes.flatMap((quiz) => quiz.questions),
+  // Final-exam copies get their own ids so `questions.id` stays unique across
+  // every quiz (the database stores all questions in one table).
+  questions: quizzes.flatMap((quiz) =>
+    quiz.questions.map((question) => ({ ...question, id: `exam-${question.id}` })),
+  ),
 };
 
 export const allQuizzes = [...quizzes, finalExam];
