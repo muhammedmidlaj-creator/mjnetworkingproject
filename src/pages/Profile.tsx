@@ -8,7 +8,7 @@ import type { DashboardData, Note, User } from '../lib/types';
 
 export default function Profile() {
   const { user, setUser, mode } = useAuth();
-  const { toast } = useToast();
+  const toast = useToast();
   const [fullName, setFullName] = useState(user?.full_name || '');
   const [goal, setGoal] = useState(user?.bio || '');
   const [saving, setSaving] = useState(false);
@@ -68,7 +68,7 @@ export default function Profile() {
 
   async function removeNote(id: string) {
     try {
-      await api.delete(`/notes/${id}`);
+      await api.del(`/notes/${id}`);
       setNotes((prev) => (prev || []).filter((note) => note.id !== id));
       toast('കുറിപ്പ് നീക്കി.', 'success');
     } catch (err) {
@@ -92,10 +92,10 @@ export default function Profile() {
       />
 
       <div className="grid gap-3 md:grid-cols-4">
-        <Stat label="മൊത്തം XP" value={dashboard?.xp ?? user.xp ?? 0} icon={<Zap size={14} />} />
-        <Stat label="സ്ട്രീക്ക്" value={`${dashboard?.streak ?? user.streak ?? 0} ദിവസം`} icon={<Flame size={14} />} />
-        <Stat label="പൂർത്തിയായ പാഠങ്ങൾ" value={dashboard?.completedLessons ?? 0} icon={<BookOpen size={14} />} />
-        <Stat label="സർട്ടിഫിക്കറ്റുകൾ" value={dashboard?.certificates?.length ?? 0} icon={<Award size={14} />} />
+        <Stat label="മൊത്തം XP" value={dashboard?.stats.xp ?? user.xp ?? 0} icon={<Zap size={14} />} />
+        <Stat label="സ്ട്രീക്ക്" value={`${dashboard?.stats.streak ?? user.streak ?? 0} ദിവസം`} icon={<Flame size={14} />} />
+        <Stat label="പൂർത്തിയായ പാഠങ്ങൾ" value={dashboard?.stats.lessonsCompleted ?? 0} icon={<BookOpen size={14} />} />
+        <Stat label="സർട്ടിഫിക്കറ്റുകൾ" value={dashboard?.stats.certificates ?? 0} icon={<Award size={14} />} />
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
@@ -156,7 +156,7 @@ export default function Profile() {
               <div key={note.id} className="rounded-lg border border-ink-700 bg-ink-900/60 p-2.5">
                 <p className="whitespace-pre-wrap text-[11.5px] leading-relaxed text-slate-300">{note.body}</p>
                 <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-500">
-                  <span>{new Date(note.updated_at || note.created_at || Date.now()).toLocaleString('ml-IN')}</span>
+                  <span>{new Date(note.updated_at).toLocaleString('ml-IN')}</span>
                   <button type="button" className="inline-flex items-center gap-1 hover:text-rose-300" onClick={() => removeNote(note.id)}>
                     <Trash2 size={11} /> നീക്കുക
                   </button>
