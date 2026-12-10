@@ -11,7 +11,7 @@ import { Badge, Callout, Card, PageHeader, useToast } from '../components/ui';
 
 export default function Settings() {
   const { user, mode, logout } = useAuth();
-  const { toast } = useToast();
+  const toast = useToast();
   const pwa = usePwa();
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
