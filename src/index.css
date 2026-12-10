@@ -1,0 +1,174 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink-950: #05080f;
+  --color-ink-900: #070c17;
+  --color-ink-850: #0a1120;
+  --color-ink-800: #0d1626;
+  --color-ink-700: #132138;
+  --color-ink-600: #1b2c49;
+  --color-ink-500: #27395c;
+  --color-gold-300: #f2d99a;
+  --color-gold-400: #e8c468;
+  --color-gold-500: #d4a944;
+  --color-mint-400: #4ade80;
+  --color-mint-500: #22c55e;
+  --color-slate-100: #eef3fb;
+  --color-slate-200: #d8e2f2;
+  --color-slate-300: #b7c6dd;
+  --color-slate-400: #93a4bd;
+  --color-slate-500: #6b7d97;
+  --font-sans: 'Noto Sans Malayalam', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 text-slate-200 font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(232, 196, 104, 0.12), transparent 42%),
+      radial-gradient(circle at 92% 4%, rgba(74, 222, 128, 0.08), transparent 38%),
+      linear-gradient(180deg, #05080f 0%, #070c17 45%, #05080f 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(232, 196, 104, 0.28);
+    color: #fff;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-slate-100 font-semibold tracking-tight;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070c17;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1b2c49;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #27395c;
+  }
+}
+
+@layer components {
+  .mj-card {
+    @apply rounded-2xl border border-ink-700/80 bg-ink-850/80 backdrop-blur-sm;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  }
+
+  .mj-card-hover {
+    @apply transition duration-200 hover:border-gold-400/40 hover:bg-ink-800/90;
+  }
+
+  .mj-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .mj-btn-gold {
+    @apply mj-btn bg-gold-400 text-ink-950 hover:bg-gold-300 active:scale-[0.99];
+  }
+
+  .mj-btn-ghost {
+    @apply mj-btn border border-ink-600 bg-ink-800/60 text-slate-200 hover:border-gold-400/50 hover:text-white;
+  }
+
+  .mj-btn-soft {
+    @apply mj-btn bg-ink-700/70 text-slate-100 hover:bg-ink-600;
+  }
+
+  .mj-input {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-900/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-gold-400/70 focus:outline-none;
+  }
+
+  .mj-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400;
+  }
+
+  .mj-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-600 bg-ink-800/70 px-2.5 py-1 text-[11px] font-medium text-slate-300;
+  }
+
+  .mj-prose p {
+    @apply mb-3.5 leading-[1.9] text-slate-300;
+  }
+
+  .mj-prose li {
+    @apply mb-1.5 leading-[1.85] text-slate-300;
+  }
+}
+
+@layer utilities {
+  .mj-scroll-x {
+    scrollbar-width: thin;
+  }
+
+  .mj-num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.35s ease-out both;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Standalone PWA: keep content clear of the status bar / home indicator */
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+}
