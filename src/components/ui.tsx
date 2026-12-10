@@ -158,12 +158,15 @@ export function Badge({
   tone = 'plain',
 }: {
   children: ReactNode;
-  tone?: 'gold' | 'mint' | 'plain' | 'danger';
+  tone?: 'gold' | 'mint' | 'plain' | 'danger' | 'rose' | 'slate' | 'red';
 }) {
   const tones: Record<string, string> = {
     gold: 'border-gold-400/40 bg-gold-400/10 text-gold-300',
     mint: 'border-mint-400/40 bg-mint-400/10 text-mint-400',
     danger: 'border-red-500/40 bg-red-500/10 text-red-300',
+    red: 'border-red-500/40 bg-red-500/10 text-red-300',
+    rose: 'border-rose-500/40 bg-rose-500/10 text-rose-300',
+    slate: 'border-ink-600 bg-ink-800/70 text-slate-300',
     plain: 'border-ink-600 bg-ink-800/70 text-slate-300',
   };
   return (
@@ -222,19 +225,21 @@ export function Tabs<T extends string>({
   active,
   onChange,
 }: {
-  tabs: { id: T; label: string; count?: number }[];
+  tabs: { id?: T; key?: T; label: string; count?: number }[];
   active: T;
   onChange: (id: T) => void;
 }) {
   return (
     <div className="mj-scroll-x mb-5 flex gap-1.5 overflow-x-auto rounded-xl border border-ink-700 bg-ink-900/60 p-1.5">
-      {tabs.map((tab) => (
+      {tabs.map((tab) => {
+        const id = (tab.id ?? tab.key) as T;
+        return (
         <button
-          key={tab.id}
+          key={id}
           type="button"
-          onClick={() => onChange(tab.id)}
+          onClick={() => onChange(id)}
           className={`shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
-            active === tab.id ? 'bg-gold-400 text-ink-950' : 'text-slate-400 hover:bg-ink-800 hover:text-slate-200'
+            active === id ? 'bg-gold-400 text-ink-950' : 'text-slate-400 hover:bg-ink-800 hover:text-slate-200'
           }`}
         >
           {tab.label}
