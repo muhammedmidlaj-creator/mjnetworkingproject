@@ -85,16 +85,18 @@
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
   }
 
+  /* Tailwind v4 cannot @apply a class defined in @layer components, so each
+     variant repeats the shared button utilities instead of extending .mj-btn. */
   .mj-btn-gold {
-    @apply mj-btn bg-gold-400 text-ink-950 hover:bg-gold-300 active:scale-[0.99];
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-gold-400 text-ink-950 hover:bg-gold-300 active:scale-[0.99];
   }
 
   .mj-btn-ghost {
-    @apply mj-btn border border-ink-600 bg-ink-800/60 text-slate-200 hover:border-gold-400/50 hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 border border-ink-600 bg-ink-800/60 text-slate-200 hover:border-gold-400/50 hover:text-white;
   }
 
   .mj-btn-soft {
-    @apply mj-btn bg-ink-700/70 text-slate-100 hover:bg-ink-600;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 bg-ink-700/70 text-slate-100 hover:bg-ink-600;
   }
 
   .mj-input {
