@@ -7,7 +7,7 @@ import {
 } from '../shared/net.js';
 import { DEFAULT_HOST, packetSamples, runCommand, terminalChallenges } from '../shared/labs.js';
 import { missions } from '../shared/data/missions.js';
-import { quizzes, finalExam } from '../shared/data/quizzes.js';
+import { quizzes, finalExam, normalizeSubnetAnswer } from '../shared/data/quizzes.js';
 
 const freshState = () => ({ ...DEFAULT_HOST, arp: DEFAULT_HOST.arp.map((entry) => ({ ...entry })) });
 
@@ -41,7 +41,12 @@ test('subnet math produces network, broadcast and usable hosts', () => {
 test('mask conversion and same-subnet detection agree with CIDR boundaries', () => {
   assert.equal(maskToPrefix('255.255.255.0'), 24);
   assert.equal(maskToPrefix('255.255.255.240'), 28);
-  assert.deepEqual(parseCidr('172.16.5.9/20'), { ip: parseCidr('172.16.5.9/20').ip, prefix: 20 });
+  assert.equal(maskToPrefix('255.255.0.0'), 16);
+  assert.equal(maskToPrefix('255.0.255.0'), null, 'non-contiguous masks are invalid');
+  assert.equal(maskToPrefix('255.255.255.255'), 32);
+  assert.equal(maskToPrefix('0.0.0.0'), 0);
+  assert.equal(parseCidr('172.16.5.9/20').prefix, 20);
+  assert.equal(parseCidr('172.16.5.9').prefix, 24);
   assert.equal(networkAddress('172.16.5.9', 20), networkAddress('172.16.15.254', 20));
   assert.equal(broadcastAddress('172.16.5.9', 20), broadcastAddress('172.16.15.254', 20));
 
@@ -71,7 +76,7 @@ test('terminal answers commands locally with Malayalam explanations', () => {
 
   const help = runCommand('help', state);
   assert.ok(help.lines.some((line) => line.text.includes('ipconfig')));
-  assert.equal(help.lines[0].text, 'help'.length ? help.lines[0].text : '');
+  assert.ok(help.lines.length > 5, 'help should list every supported command');
 
   const ipconfig = runCommand('ipconfig', state);
   const ipconfigText = ipconfig.lines.map((line) => line.text).join('\n');
@@ -80,7 +85,8 @@ test('terminal answers commands locally with Malayalam explanations', () => {
 
   const ping = runCommand('ping 192.168.1.1', state);
   const pingText = ping.lines.map((line) => line.text).join('\n');
-  assert.match(pingText, /bytes=/);
+  assert.match(pingText, /bytes from 192\.168\.1\.1/);
+  assert.match(pingText, /0% packet loss/);
   assert.ok(ping.explain.length > 0);
 
   const failing = runCommand('ping 10.99.99.99', state);
@@ -102,7 +108,8 @@ test('packet samples expose Ethernet, IP and transport layers for the analysis l
     assert.ok(packet.protocol, 'packet needs a protocol');
     assert.ok(packet.src && packet.dst, 'packet needs addresses');
     assert.ok(packet.ethernet?.srcMac && packet.ethernet?.dstMac, 'packet needs MAC addresses');
-    assert.ok(packet.ip?.src && packet.ip?.dst, 'packet needs IP header');
+    // ARP runs directly over Ethernet, so an ARP sample legitimately has no IP header.
+    assert.ok((packet.ip?.src && packet.ip?.dst) || packet.arp, 'packet needs an IP header or an ARP payload');
     assert.ok(packet.explain.length > 10, 'packet needs an explanation');
   }
   assert.ok(packetSamples.some((packet) => packet.dns), 'DNS sample required');
@@ -155,12 +162,17 @@ test('missions and quizzes are gradable: every answer index is valid', () => {
   }
   assert.ok(finalExam.questions.length >= 30, 'final exam needs a broad question bank');
 
-  for (const question of [...quizzes.flatMap((quiz) => quiz.questions), ...finalExam.questions]) {
+  const everyQuestion = [...quizzes.flatMap((quiz) => quiz.questions), ...finalExam.questions];
+  assert.equal(new Set(everyQuestion.map((question) => question.id)).size, everyQuestion.length, 'question ids must be unique across all quizzes');
+
+  for (const question of everyQuestion) {
     assert.ok(question.prompt && question.explain, `${question.id} needs prompt and explanation`);
+    if (question.type === 'subnet') {
+      assert.equal(typeof question.answer, 'string', `${question.id} subnet answer must be a CIDR string`);
+      assert.ok(normalizeSubnetAnswer(question.answer).length > 0, `${question.id} needs a subnet answer`);
+      continue;
+    }
     assert.ok(question.options.length >= 2, `${question.id} needs options`);
-    const valid = question.type === 'match'
-      ? Array.isArray(question.answer) && question.answer.length === question.options.length
-      : Number.isInteger(question.answer) && question.answer >= 0 && question.answer < question.options.length;
-    assert.ok(valid, `${question.id} answer does not match its options`);
+    assert.ok(Number.isInteger(question.answer) && question.answer >= 0 && question.answer < question.options.length, `${question.id} answer does not match its options`);
   }
 });
