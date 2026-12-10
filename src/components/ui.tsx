@@ -245,7 +245,8 @@ export function Tabs<T extends string>({
           {tab.label}
           {typeof tab.count === 'number' ? <span className="ml-1.5 opacity-70">({tab.count})</span> : null}
         </button>
-      ))}
+        );
+      })}
     </div>
   );
 }
