@@ -71,17 +71,16 @@ export function prefixToMask(prefix) {
 export function maskToPrefix(mask) {
   const value = typeof mask === 'number' ? mask : parseIPv4(mask);
   if (value === null || value === undefined) return null;
-  if (value === 0) return 0;
   let prefix = 0;
-  let block = 4294967296;
-  while (block > 1) {
-    block = block / 2;
-    if (value >= 4294967296 - block + (block === 4294967296 ? 0 : 0) && value === 4294967296 - block) {
+  let seenZeroBit = false;
+  for (let bit = 31; bit >= 0; bit -= 1) {
+    const isOne = Math.floor(value / Math.pow(2, bit)) % 2 === 1;
+    if (isOne) {
+      if (seenZeroBit) return null; // ones must be contiguous from the left
       prefix += 1;
     } else {
-      return null;
+      seenZeroBit = true;
     }
-    if (prefix > 32) return null;
   }
   return prefix;
 }
