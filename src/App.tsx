@@ -1,10 +1,9 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import Shell from './components/Shell';
 import { Spinner } from './components/ui';
-import { AuthProvider, useAuth } from './lib/auth';
-import { ToastProvider } from './components/ui';
+import { useAuth } from './lib/auth';
 
 const Home = lazy(() => import('./pages/Home'));
 const Login = lazy(() => import('./pages/Auth').then((m) => ({ default: m.Login })));
@@ -127,13 +126,6 @@ function AppRoutes() {
 }
 
 export default function App() {
-  return (
-    <BrowserRouter>
-      <AuthProvider>
-        <ToastProvider>
-          <AppRoutes />
-        </ToastProvider>
-      </AuthProvider>
-    </BrowserRouter>
-  );
+  // Router, AuthProvider and ToastProvider are mounted once in main.tsx.
+  return <AppRoutes />;
 }
