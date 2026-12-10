@@ -45,7 +45,7 @@ const TABS: { key: TabKey; label: string }[] = [
 ];
 
 export default function Admin() {
-  const { toast } = useToast();
+  const toast = useToast();
   const [tab, setTab] = useState<TabKey>('overview');
   const [overview, setOverview] = useState<Overview | null>(null);
   const [learners, setLearners] = useState<Learner[] | null>(null);
@@ -183,7 +183,7 @@ export default function Admin() {
 
   async function deleteAnnouncement(id: string) {
     try {
-      await api.delete(`/admin/announcements/${id}`);
+      await api.del(`/admin/announcements/${id}`);
       setAnnouncements((prev) => (prev || []).filter((item) => item.id !== id));
       toast('അറിയിപ്പ് നീക്കി.', 'success');
     } catch (err) {
