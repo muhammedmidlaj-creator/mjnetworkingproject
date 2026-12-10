@@ -213,9 +213,9 @@ export default function TerminalPage() {
               <Lightbulb size={14} className="text-gold-400" /> കമാൻഡ് റഫറൻസ്
             </p>
             <ul className="max-h-64 space-y-1 overflow-y-auto pr-1 text-[11px] text-slate-400">
-              {TERMINAL_COMMANDS.map((command: { name: string; usage: string; desc: string }) => (
-                <li key={command.name} className="border-b border-ink-800 pb-1">
-                  <span className="font-mono text-gold-300">{command.usage}</span>
+              {TERMINAL_COMMANDS.map((command: { cmd: string; desc: string }) => (
+                <li key={command.cmd} className="border-b border-ink-800 pb-1">
+                  <span className="font-mono text-gold-300">{command.cmd}</span>
                   <span className="block text-slate-500">{command.desc}</span>
                 </li>
               ))}
