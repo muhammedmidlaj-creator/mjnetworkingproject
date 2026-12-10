@@ -4,7 +4,7 @@ import {
   Activity, AlertTriangle, Cable, CheckCircle2, Copy, Laptop, Link2, MonitorSmartphone, Play,
   Plus, RotateCcw, Router, Save, Server, Shield, Trash2, Unplug, Wifi, Zap,
 } from 'lucide-react';
-import { DEVICE_TYPES, deviceMeta, isValidIPv4, makeNode, parsePrefix, simulatePing, validateTopology } from '../../shared/net.js';
+import { DEVICE_TYPES, deviceMeta, isValidIPv4, makeNode, prefixToMask, simulatePing, validateTopology } from '../../shared/net.js';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { Badge, Callout, Card, EmptyState, PageHeader, useToast } from '../components/ui';
@@ -599,8 +599,7 @@ export default function Simulator() {
                   >
                     {[30, 29, 28, 27, 26, 25, 24, 23, 22, 16, 8].map((prefix) => (
                       <option key={prefix} value={prefix}>
-                        /{prefix} (255.255.255.{256 - Math.pow(2, 32 - prefix) >= 0 ? '' : ''}
-                        {parsePrefix(prefix) === 24 ? '0' : '0'})
+                        /{prefix} ({prefixToMask(prefix)})
                       </option>
                     ))}
                   </select>
